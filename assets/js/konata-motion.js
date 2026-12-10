@@ -35,12 +35,24 @@
         // Each strip is pinned on its inner edge so a gust bends only the loose ends.
         const rightEdge = Math.round(width * .875);
         const edges = [
-            { start: .54, x: 0, width: Math.round(width * .38), moveFromLeft: true, phase: 0, reach: 48 },
-            { start: .32, x: rightEdge, width: width - rightEdge, moveFromLeft: false, phase: 1.3, reach: 36 },
+            { start: .54, x: 0, width: Math.round(width * .38), moveFromLeft: true, phase: 0, reach: 18 },
+            { start: .32, x: rightEdge, width: width - rightEdge, moveFromLeft: false, phase: 1.3, reach: 13 },
         ];
-        const tuftLeft = Math.round(width * .29);
-        const tuftWidth = Math.round(width * .55);
-        const tuftReach = 20;
+        // Trace the transparent gap below the free curl (in the 540 px sprite).
+        // Its root and the spikes on the crown stay painted on the head.
+        const curl = document.createElement("canvas");
+        curl.width = 100;
+        curl.height = 84;
+        const curlContext = curl.getContext("2d");
+        if (!curlContext) return null;
+        const curlX = 322;
+        const pivotY = 16;
+        const freeCurl = new Path2D();
+        freeCurl.moveTo(0, 0);
+        for (const [x, y] of [[100, 0], [100, 82], [86, 68], [70, 46], [54, 35], [28, 28], [0, 27]]) {
+            freeCurl.lineTo(x, y);
+        }
+        freeCurl.closePath();
         const band = 2;
         const frameInterval = 1000 / 30;
         let ready = false;
@@ -53,24 +65,19 @@
             context.clearRect(0, 0, width, height);
             context.drawImage(sprite, 0, 0);
 
-            // The short curl has its own softer, faster movement above the hairline.
-            const tuftHeight = Math.round(height * .09);
-            for (let y = 0; y < tuftHeight; y += band) {
-                const falloff = (1 - y / tuftHeight) ** 2;
-                const shift = Math.round(Math.sin(seconds * 4 - y * .06) * falloff * tuftReach);
-                if (shift === 0) continue;
-
-                const rows = Math.min(band, tuftHeight - y);
-                context.clearRect(tuftLeft - tuftReach, y, tuftWidth + 2 * tuftReach, rows);
-                context.drawImage(sprite, tuftLeft, y, tuftWidth, rows, tuftLeft + shift, y, tuftWidth, rows);
-            }
+            // A small rotation around the attached end preserves the drawn curve.
+            context.save();
+            context.translate(curlX, pivotY);
+            context.rotate(Math.sin(seconds * 2 * Math.PI / 4.4 - .3) * .014);
+            context.drawImage(curl, 0, -pivotY);
+            context.restore();
 
             for (const edge of edges) {
                 const start = Math.round(height * edge.start);
                 for (let y = start; y < height; y += band) {
                     const progress = (y - start) / (height - start);
                     const strength = Math.min(1, progress * 2.3);
-                    const phase = seconds * 3.1 - progress * 6 + edge.phase;
+                    const phase = seconds * 2.1 - progress * 4 + edge.phase;
                     const swell = .83 + .17 * Math.sin(seconds * 1.15 + edge.phase);
                     const sway = (1 + Math.sin(phase)) / 2;
                     const shift = Math.round(sway * swell * strength ** 1.3 * edge.reach);
@@ -112,6 +119,14 @@
             canvas.width = sprite.width = width;
             canvas.height = sprite.height = height;
             spriteContext.drawImage(image, 0, 0, width, height);
+            curlContext.clip(freeCurl);
+            curlContext.drawImage(sprite, -curlX, 0);
+            spriteContext.save();
+            spriteContext.translate(curlX, 0);
+            spriteContext.clip(freeCurl);
+            // One pixel of overlap keeps the joint closed at either extreme.
+            spriteContext.clearRect(1, 0, curl.width, curl.height);
+            spriteContext.restore();
             ready = true;
             sync();
         }).catch(() => {});
