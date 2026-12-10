@@ -60,9 +60,6 @@ languages:
         - name: 标签
           pageRef: /tags
           weight: 30
-        - name: 分类
-          pageRef: /categories
-          weight: 40
         - name: 友链
           pageRef: /friends
           weight: 60
@@ -86,9 +83,6 @@ languages:
         - name: タグ
           pageRef: /tags
           weight: 30
-        - name: カテゴリ
-          pageRef: /categories
-          weight: 40
         - name: リンク
           url: ../friends/
           weight: 60
@@ -112,9 +106,6 @@ languages:
         - name: Tags
           pageRef: /tags
           weight: 30
-        - name: Categories
-          pageRef: /categories
-          weight: 40
         - name: Friends
           url: ../friends/
           weight: 60
