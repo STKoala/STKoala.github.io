@@ -7,9 +7,8 @@
         {{ $opts := dict "display" "block" }}
         {{ .Content | $.Page.RenderString $opts }}
     </div>
-    <footer class="entry-footer konata-home-actions">
+    <footer class="entry-footer">
         {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
-        {{ partial "konata-motion-toggle.html" }}
     </footer>
     <div class="konata-hero" aria-hidden="true">
         <img src="{{ "images/konata-point.webp" | relURL }}" width="900" height="852" alt="" decoding="async">

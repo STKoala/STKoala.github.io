@@ -5,34 +5,6 @@
     z-index: 1;
 }
 
-.konata-home-actions {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-}
-
-.konata-motion-toggle {
-    padding: 2px 9px;
-    border: 1px solid var(--paper-stroke);
-    border-radius: 999px;
-    color: var(--paper-ink);
-    background: var(--paper-panel);
-    font-size: 12px;
-    line-height: 1.8;
-    white-space: nowrap;
-    cursor: pointer;
-}
-
-.konata-motion-toggle[aria-pressed="true"] {
-    background: var(--paper-wash);
-}
-
-.konata-motion-toggle:focus-visible {
-    outline: 2px solid var(--paper-orbit);
-    outline-offset: 2px;
-}
-
 .konata-hero {
     position: absolute;
     /* The card masks the lower edge of the cutout. */

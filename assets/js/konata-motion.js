@@ -1,35 +1,13 @@
 (() => {
     const root = document.documentElement;
-    const toggle = document.querySelector("[data-konata-toggle]");
     const hero = document.querySelector(".konata-home");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    const preferenceKey = "koala-konata-motion";
     const hair = hero && prepareHairAnimation(hero.querySelector(".konata-hero"));
-    let wantsMotion = true;
-
-    try {
-        wantsMotion = localStorage.getItem(preferenceKey) !== "off";
-    } catch {
-        // The decoration can still be controlled when storage is unavailable.
-    }
 
     function updateMotion() {
-        const enabled = wantsMotion && !reduce.matches;
-        root.dataset.konataMotion = enabled ? "on" : "off";
-        if (toggle) {
-            toggle.hidden = reduce.matches;
-            toggle.setAttribute("aria-pressed", String(enabled));
-        }
+        root.dataset.konataMotion = reduce.matches ? "off" : "on";
         hair?.sync();
     }
-
-    toggle?.addEventListener("click", () => {
-        wantsMotion = !wantsMotion;
-        try {
-            localStorage.setItem(preferenceKey, wantsMotion ? "on" : "off");
-        } catch {}
-        updateMotion();
-    });
 
     reduce.addEventListener("change", updateMotion);
     updateMotion();
