@@ -45,6 +45,7 @@ languages:
       description: 深度学习与开发笔记
       homeInfoParams:
         content: 深度学习与开发笔记
+        aboutLabel: 关于我
     menus:
       main:
         - name: 归档
@@ -59,9 +60,6 @@ languages:
         - name: 分类
           pageRef: /categories
           weight: 40
-        - name: 关于
-          pageRef: /about
-          weight: 50
         - name: 友链
           pageRef: /friends
           weight: 60
@@ -73,6 +71,7 @@ languages:
       description: ディープラーニングと開発のノート
       homeInfoParams:
         content: ディープラーニングと開発のノート
+        aboutLabel: 自己紹介
     menus:
       main:
         - name: アーカイブ
@@ -87,9 +86,6 @@ languages:
         - name: カテゴリ
           pageRef: /categories
           weight: 40
-        - name: このブログについて
-          url: ../about/
-          weight: 50
         - name: リンク
           url: ../friends/
           weight: 60
@@ -101,6 +97,7 @@ languages:
       description: Deep learning and software development notes
       homeInfoParams:
         content: Deep learning and software development notes
+        aboutLabel: About me
     menus:
       main:
         - name: Archive
@@ -115,9 +112,6 @@ languages:
         - name: Categories
           pageRef: /categories
           weight: 40
-        - name: About
-          url: ../about/
-          weight: 50
         - name: Friends
           url: ../friends/
           weight: 60

@@ -127,10 +127,6 @@
 }
 
 @media (max-width: 560px) {
-    .konata-home > :is(.entry-header, .entry-content, .entry-footer) {
-        max-width: 70%;
-    }
-
     .konata-home .konata-hero {
         inset-block-end: -15px;
         inset-inline-end: 1px;

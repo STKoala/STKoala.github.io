@@ -1,18 +1,29 @@
 {{- with site.Params.homeInfoParams }}
 <article class="first-entry home-info konata-home">
-    <header class="entry-header">
-        <h1>{{ with .Title }}{{ . | markdownify }}{{ else }}{{ site.Title }}{{ end }}</h1>
-    </header>
-    <div class="entry-content md-content">
-        {{ $opts := dict "display" "block" }}
-        {{ .Content | $.Page.RenderString $opts }}
+    <div class="home-intro">
+        <header class="entry-header">
+            <h1>{{ with .Title }}{{ . | markdownify }}{{ else }}{{ site.Title }}{{ end }}</h1>
+        </header>
+        <div class="entry-content md-content">
+            {{ $opts := dict "display" "block" }}
+            {{ .Content | $.Page.RenderString $opts }}
+        </div>
+        <footer class="entry-footer">
+            {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
+        </footer>
+        <div class="konata-hero" aria-hidden="true">
+            <img src="{{ "images/konata-point.webp" | relURL }}" width="900" height="852" alt="" decoding="async">
+            <canvas hidden></canvas>
+        </div>
     </div>
-    <footer class="entry-footer">
-        {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
-    </footer>
-    <div class="konata-hero" aria-hidden="true">
-        <img src="{{ "images/konata-point.webp" | relURL }}" width="900" height="852" alt="" decoding="async">
-        <canvas hidden></canvas>
-    </div>
+    {{- $aboutLabel := .AboutLabel | default "About me" }}
+    {{- with hugo.Sites.Default.GetPage "/about" }}
+    <details class="home-about" id="about">
+        <summary>{{ $aboutLabel }}</summary>
+        <div class="post-content md-content home-about-content">
+            {{ .Content }}
+        </div>
+    </details>
+    {{- end }}
 </article>
 {{- end -}}

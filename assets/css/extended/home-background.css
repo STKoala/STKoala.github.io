@@ -54,9 +54,9 @@ body#top {
 }
 
 .home-info {
-    min-height: 182px;
+    display: block;
+    min-height: 0;
     margin: 0 0 var(--gap);
-    padding: clamp(20px, 4vw, 32px);
     overflow: hidden;
     isolation: isolate;
     background: var(--paper-panel);
@@ -65,8 +65,19 @@ body#top {
     color: var(--paper-ink);
 }
 
-.home-info::before,
-.home-info::after {
+.home-intro {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 182px;
+    padding: clamp(20px, 4vw, 32px);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.home-intro::before,
+.home-intro::after {
     position: absolute;
     z-index: -1;
     inset: 0 0 0 auto;
@@ -75,12 +86,12 @@ body#top {
     pointer-events: none;
 }
 
-.home-info::before {
+.home-intro::before {
     background: radial-gradient(circle, var(--paper-grid) 1px, transparent 1.5px) 1px 1px / 12px 12px;
     mask-image: linear-gradient(to right, transparent, #000 46%);
 }
 
-.home-info::after {
+.home-intro::after {
     background:
         radial-gradient(circle at 45% 32%, var(--paper-coral) 0 17px, transparent 18px),
         radial-gradient(circle at 72% 58%, transparent 0 49px, var(--paper-orbit) 50px 51px, transparent 52px),
@@ -88,7 +99,7 @@ body#top {
         radial-gradient(circle at right bottom, transparent 0 125px, var(--paper-orbit) 126px 127px, transparent 128px);
 }
 
-.home-info > * {
+.home-intro > :not(.konata-hero) {
     max-width: 60%;
 }
 
@@ -118,6 +129,36 @@ body#top {
     height: 22px;
 }
 
+.home-about {
+    border-top: 1px solid var(--paper-stroke);
+}
+
+.home-about summary {
+    padding: 9px clamp(20px, 4vw, 32px);
+    color: var(--paper-muted);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.home-about summary:hover,
+.home-about summary:focus-visible {
+    color: var(--paper-ink);
+    background: var(--paper-wash);
+}
+
+.home-about-content {
+    padding: 0 clamp(20px, 4vw, 32px) 18px;
+}
+
+.home-about-content h1 {
+    margin-top: 10px;
+    font-size: 23px;
+}
+
+.home-about-content h3 {
+    font-size: 18px;
+}
+
 .home-info ~ .post-entry .entry-cover img {
     aspect-ratio: 2 / 1;
     object-fit: cover;
@@ -125,11 +166,11 @@ body#top {
 }
 
 @media (max-width: 560px) {
-    .home-info {
+    .home-intro {
         min-height: 158px;
     }
 
-    .home-info > * {
+    .home-intro > :not(.konata-hero) {
         max-width: 70%;
     }
 
@@ -141,12 +182,12 @@ body#top {
         aspect-ratio: 16 / 10;
     }
 
-    .home-info::before,
-    .home-info::after {
+    .home-intro::before,
+    .home-intro::after {
         width: 34%;
     }
 
-    .home-info::after {
+    .home-intro::after {
         background:
             radial-gradient(circle at 36% 31%, var(--paper-coral) 0 10px, transparent 11px),
             radial-gradient(circle at 80% 57%, transparent 0 27px, var(--paper-orbit) 28px 29px, transparent 30px),

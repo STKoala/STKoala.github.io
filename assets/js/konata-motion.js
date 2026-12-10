@@ -1,6 +1,6 @@
 (() => {
     const root = document.documentElement;
-    const hero = document.querySelector(".konata-home");
+    const hero = document.querySelector(".konata-home .home-intro");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     const hair = hero && prepareHairAnimation(hero.querySelector(".konata-hero"));
 
