@@ -1,0 +1,4 @@
+---
+aliases:
+  - /categories/life/research/
+---

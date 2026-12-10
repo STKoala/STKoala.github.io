@@ -1,11 +1,14 @@
 ---
 title: 后端论文阅读
-date: 2026-05-13 1:00:00
+date: 2026-05-13T01:00:00+08:00
 categories:
   - backend
 tags:
   - blog
   - backend
+url: 2026/05/12/backend_papers/
+aliases:
+  - /2026/05/13/backend_papers/
 ---
 
 读一些后端论文

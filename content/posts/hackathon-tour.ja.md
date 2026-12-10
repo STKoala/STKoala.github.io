@@ -1,14 +1,13 @@
 ---
 title: 超聚変 Hackathon 記
-img: /images/hackathon-drink.jpg
-coverImg: /images/hackathon-drink.jpg
+cover:
+  image: /images/hackathon-drink.jpg
+  alt: テーブルの上に並ぶ3杯のドリンク
 categories:
   - life
 tags:
   - blog
-lang: ja
-translation_key: hackathon-tour
-date: 2026-05-26 15:00:00
+date: 2026-05-26T15:00:00+08:00
 ---
 
 ## もともとは景品をゲットするだけのつもりだった

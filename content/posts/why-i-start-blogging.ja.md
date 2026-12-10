@@ -7,9 +7,7 @@ tags:
   - blog
   - 深度学习
   - 成长
-lang: ja
-translation_key: why-i-start-blogging
-date: 2026-05-11 15:00:00
+date: 2026-05-11T15:00:00+08:00
 ---
 
 最近、私はこのブログを本格的に運営していくことに決めました。

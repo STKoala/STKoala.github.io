@@ -1,14 +1,13 @@
 ---
 title: Super Fusion Hackathon Travelogue
-img: /images/hackathon-drink.jpg
-coverImg: /images/hackathon-drink.jpg
+cover:
+  image: /images/hackathon-drink.jpg
+  alt: Three drinks on a table
 categories:
   - life
 tags:
   - blog
-lang: en
-translation_key: hackathon-tour
-date: 2026-05-26 15:00:00
+date: 2026-05-26T15:00:00+08:00
 ---
 
 ## Originally Just Wanted to Score Some Prizes

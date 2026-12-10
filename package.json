@@ -2,30 +2,12 @@
   "name": "stkoala-blog",
   "version": "1.0.0",
   "private": true,
-  "description": "Koala personal blog powered by Hexo",
+  "description": "Translation scripts for Koala Blog",
   "scripts": {
-    "clean": "hexo clean",
-    "build": "hexo generate",
-    "server": "hexo server",
-    "deploy": "hexo clean && hexo generate",
     "translate:en": "node scripts/translate-articles.js en",
     "translate:ja": "node scripts/translate-articles.js ja"
   },
   "dependencies": {
-    "hexo": "^7.2.0",
-    "hexo-generator-archive": "^2.0.0",
-    "hexo-generator-category": "^2.0.0",
-    "hexo-generator-index": "^4.0.0",
-    "hexo-generator-tag": "^2.0.0",
-    "hexo-renderer-ejs": "^2.0.0",
-    "hexo-renderer-marked": "^7.0.0",
-    "hexo-renderer-stylus": "^3.0.1",
-    "hexo-server": "^3.0.0"
-  },
-  "devDependencies": {
-    "hexo-cli": "^4.3.2"
-  },
-  "hexo": {
-    "version": "7.3.0"
+    "js-yaml": "^4.2.0"
   }
 }

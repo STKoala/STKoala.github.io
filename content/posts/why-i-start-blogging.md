@@ -1,6 +1,6 @@
 ---
 title: 为什么我要开始写博客
-date: 2026-05-11 15:00:00
+date: 2026-05-11T15:00:00+08:00
 categories:
   - life
   - research

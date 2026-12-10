@@ -1,0 +1,128 @@
+baseURL: https://stkoala.github.io/
+title: Koala Blog
+theme: PaperMod
+defaultContentLanguage: zh
+timeZone: Asia/Shanghai
+publishDir: dist
+hasCJKLanguage: true
+buildFuture: true
+enableRobotsTXT: true
+
+permalinks:
+  page:
+    posts: /:year/:month/:day/:slugorcontentbasename/
+
+pagination:
+  pagerSize: 30
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+params:
+  author: Koala
+  mainSections:
+    - posts
+  defaultTheme: auto
+  displayFullLangName: true
+  showReadingTime: true
+  showPostNavLinks: true
+  showCodeCopyButtons: true
+  cover:
+    hiddenInList: true
+  assets:
+    favicon: favicon.png
+  socialIcons:
+    - name: github
+      url: https://github.com/STKoala
+
+languages:
+  zh:
+    locale: zh-CN
+    label: 中文
+    weight: 1
+    params:
+      description: 深度学习与开发笔记
+      homeInfoParams:
+        title: Koala Blog
+        content: 深度学习与开发笔记
+    menus:
+      main:
+        - name: 归档
+          pageRef: /archives
+          weight: 10
+        - name: 搜索
+          pageRef: /search
+          weight: 20
+        - name: 标签
+          pageRef: /tags
+          weight: 30
+        - name: 分类
+          pageRef: /categories
+          weight: 40
+        - name: 关于
+          pageRef: /about
+          weight: 50
+        - name: 友链
+          pageRef: /friends
+          weight: 60
+  ja:
+    locale: ja-JP
+    label: 日本語
+    weight: 2
+    params:
+      description: ディープラーニングと開発のノート
+      homeInfoParams:
+        title: Koala Blog
+        content: ディープラーニングと開発のノート
+    menus:
+      main:
+        - name: アーカイブ
+          pageRef: /archives
+          weight: 10
+        - name: 検索
+          pageRef: /search
+          weight: 20
+        - name: タグ
+          pageRef: /tags
+          weight: 30
+        - name: カテゴリ
+          pageRef: /categories
+          weight: 40
+        - name: このブログについて
+          url: ../about/
+          weight: 50
+        - name: リンク
+          url: ../friends/
+          weight: 60
+  en:
+    locale: en
+    label: English
+    weight: 3
+    params:
+      description: Deep learning and software development notes
+      homeInfoParams:
+        title: Koala Blog
+        content: Deep learning and software development notes
+    menus:
+      main:
+        - name: Archive
+          pageRef: /archives
+          weight: 10
+        - name: Search
+          pageRef: /search
+          weight: 20
+        - name: Tags
+          pageRef: /tags
+          weight: 30
+        - name: Categories
+          pageRef: /categories
+          weight: 40
+        - name: About
+          url: ../about/
+          weight: 50
+        - name: Friends
+          url: ../friends/
+          weight: 60

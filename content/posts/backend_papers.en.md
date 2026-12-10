@@ -5,9 +5,10 @@ categories:
 tags:
   - blog
   - backend
-lang: en
-translation_key: backend_papers
-date: 2026-05-13 01:00:00
+date: 2026-05-13T01:00:00+08:00
+url: 2026/05/12/backend_papers/
+aliases:
+  - /2026/05/13/backend_papers/
 ---
 
 Reading some backend papers

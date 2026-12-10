@@ -2,10 +2,10 @@
 
 const fs = require('fs');
 const path = require('path');
-const frontMatter = require('hexo-front-matter');
+const { CORE_SCHEMA, dump, load } = require('js-yaml');
 
 const ROOT = path.resolve(__dirname, '..');
-const POSTS_DIR = path.join(ROOT, 'source', '_posts');
+const POSTS_DIR = path.join(ROOT, 'content', 'posts');
 const DEFAULT_DAYS = 31;
 const TRANSLATION_PROVIDER = (process.env.TRANSLATION_PROVIDER || 'openai').toLowerCase();
 const OPENAI_MODEL = process.env.OPENAI_TRANSLATION_MODEL || 'o4-mini';
@@ -30,7 +30,7 @@ const TARGET_LANGUAGES = {
 
 function usage() {
   console.log(`Usage:
-  node scripts/translate-articles.js <en|ja> [source/_posts/article.md] [--all] [--days=31] [--force] [--dry-run]
+  node scripts/translate-articles.js <en|ja> [content/posts/article.md] [--all] [--days=31] [--force] [--dry-run]
 
 Environment:
   TRANSLATION_PROVIDER                   openai | deepseek, default: openai
@@ -114,17 +114,22 @@ function normalizeLang(lang) {
 
 function isOriginalChinesePost(filePath, data) {
   if (LANGUAGE_SUFFIX_RE.test(slugFromPath(filePath))) return false;
-  if (data.skip_translate || data.translate === false) return false;
+  if (data.draft || data.skip_translate || data.translate === false) return false;
   return normalizeLang(data.lang || data.language) === 'zh-CN';
+}
+
+function splitPost(text) {
+  const header = text.match(/^---[ \t]*\r?\n(?:([\s\S]*?)\r?\n)?---[ \t]*(?:\r?\n|$)/);
+  return {
+    // Keep Hugo timestamps as strings so their original offsets survive translation.
+    data: header ? load(header[1] || '', { schema: CORE_SCHEMA }) || {} : {},
+    content: header ? text.slice(header[0].length) : text
+  };
 }
 
 function parsePost(filePath) {
   const text = fs.readFileSync(filePath, 'utf8');
-  return {
-    filePath,
-    text,
-    data: frontMatter.parse(text)
-  };
+  return { filePath, text, data: splitPost(text).data };
 }
 
 function publishedAt(data) {
@@ -290,31 +295,19 @@ async function translateMarkdown(markdown, langConfig) {
 }
 
 function stripWrapperFences(markdown) {
-  return markdown.trim()
-    .replace(/^```(?:markdown|md)?\s*/i, '')
-    .replace(/\s*```$/i, '')
-    .trimStart();
+  const fencedDocument = markdown.trim().match(/^```(?:markdown|md)?[ \t]*\r?\n([\s\S]*)\r?\n```$/i);
+  return fencedDocument ? fencedDocument[1] : markdown.trimStart();
 }
 
-function buildTranslatedPost(original, translatedMarkdown, langConfig) {
-  const translated = frontMatter.parse(stripWrapperFences(translatedMarkdown));
-  const originalData = { ...original.data };
-  delete originalData._content;
-
-  const title = translated.title || originalData.title;
-  const slug = stripLanguageSuffix(slugFromPath(original.filePath));
+function buildTranslatedPost(original, translatedMarkdown) {
+  const { data: translated, content } = splitPost(stripWrapperFences(translatedMarkdown));
   const finalData = {
-    ...originalData,
-    title,
-    lang: langConfig.code,
-    translation_key: originalData.translation_key || slug,
-    _content: translated._content || stripWrapperFences(translatedMarkdown)
+    ...original.data,
+    title: translated.title || original.data.title
   };
+  const header = dump(finalData, { schema: CORE_SCHEMA, lineWidth: -1 });
 
-  return frontMatter.stringify(finalData, {
-    prefixSeparator: true,
-    lineWidth: -1
-  });
+  return `---\n${header}---\n${content}`;
 }
 
 async function translateOne(post, langConfig, args) {
@@ -331,7 +324,7 @@ async function translateOne(post, langConfig, args) {
   }
 
   const translatedMarkdown = await translateMarkdown(post.text, langConfig);
-  const output = buildTranslatedPost(post, translatedMarkdown, langConfig);
+  const output = buildTranslatedPost(post, translatedMarkdown);
   fs.writeFileSync(targetPath, output.endsWith('\n') ? output : `${output}\n`);
   return { source: relativeSource, target: relativeTarget, status: 'translated' };
 }

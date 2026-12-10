@@ -1,72 +1,56 @@
 # STKoala.github.io
 
-个人博客，基于 **Hexo + Matery**。
+基于 **Hugo + PaperMod** 的个人博客，发布在 [Koala Blog](https://stkoala.github.io/)。
 
-## 本地启动
+## 本地预览
+
+安装 Hugo 0.172.0，首次克隆或更新后初始化主题子模块。
 
 ```bash
-npm install
-npm run server
+git submodule update --init --recursive
+hugo server
 ```
 
-打开 `http://localhost:4000` 预览。
+打开 `http://localhost:1313/`。如需预览草稿，运行 `hugo server --buildDrafts`。
 
-## 发布方式
+## 发布
 
-已配置 GitHub Actions：
+`hugo build --minify` 将静态页面输出到 `dist/`。推送到 `main` 后，[Pages 工作流](.github/workflows/pages.yml) 会构建并部署站点。
 
-- push 到 `main` 后自动构建
-- 自动部署到 GitHub Pages
+## 内容目录
 
-## 目录说明
-
-- `source/_posts/`：文章
-- `source/about/index.md`：关于页
-- `source/friends/index.md`：友情链接
-- `_config.yml`：Hexo 站点配置
-- `.github/workflows/pages.yml`：自动部署配置
+- `content/posts/` 存放文章。
+- `content/about.md` 和 `content/friends.md` 分别是关于和友链页。
+- `static/images/` 存放图片，文章中可通过 `/images/文件名` 引用。
+- `hugo.yaml` 配置站点、语言、导航和永久链接。
 
 ## 新建文章
 
 ```bash
-npx hexo new "你的文章标题"
+hugo new content posts/my-article.md
 ```
+
+新文章是草稿。发布时将 `draft` 改为 `false` 或移除该字段。
 
 ## 多语言文章
 
-默认文章语言是中文。要给一篇文章增加英文或日文版本，在 `source/_posts/` 里新增同一 slug 的语言后缀文件：
+中文文章用无后缀文件名。英文和日文译文与原文放在同一目录，保留相同文件名主体。
 
 ```text
-source/_posts/why-i-start-blogging.md
-source/_posts/why-i-start-blogging.en.md
-source/_posts/why-i-start-blogging.ja.md
+content/posts/my-article.md
+content/posts/my-article.en.md
+content/posts/my-article.ja.md
 ```
 
-翻译版 front matter 里加 `lang`：
-
-```yaml
----
-title: Why I Started Blogging
-date: 2026-05-11 15:00:00
-lang: en
-categories:
-  - life
-tags:
-  - blog
----
-```
-
-日文版使用 `lang: ja`。构建时会自动生成 `/en/...`、`/ja/...` 路径，并在同一组文章顶部显示中文 / 日本語 / English 切换链接。
-
-如果翻译文件不想使用 `.en.md` 或 `.ja.md` 后缀，可以给同组文章手动设置相同的 `translation_key`。
+译文保留原文的发布日期、标签等元数据。Hugo 根据文件名关联译文，并生成 `/en/` 和 `/ja/` 地址。PaperMod 会在文章标题下显示译文入口。文件名主体不同时，可以为同组文章设置相同的 `translationKey`。
 
 ## 自动翻译
 
-仓库里有自动翻译脚本和 GitHub Actions 工作流：
+在仓库根目录运行 `npm ci` 安装翻译脚本的依赖。
 
 - `npm run translate:en`：把最近 31 天的中文原文翻译成英文
 - `npm run translate:ja`：把最近 31 天的中文原文翻译成日文
-- `.github/workflows/translate-articles.yml`：每周六自动翻译，也可以在 GitHub Actions 页面手动触发
+- `.github/workflows/translate-articles.yml`：每周六自动翻译并创建 PR，也可以在 GitHub Actions 页面手动触发
 
 默认使用 OpenAI。使用 OpenAI 时，本地运行前需要设置：
 
@@ -86,7 +70,7 @@ npm run translate:en -- --dry-run --all
 npm run translate:ja -- --all
 
 # 指定单篇文章
-node scripts/translate-articles.js en source/_posts/why-i-start-blogging.md
+node scripts/translate-articles.js en content/posts/why-i-start-blogging.md
 
 # 覆盖已有译文
 npm run translate:en -- --force --all

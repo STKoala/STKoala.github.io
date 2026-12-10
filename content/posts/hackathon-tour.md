@@ -1,8 +1,9 @@
 ---
 title: 超聚变 Hackathon 游记
-date: 2026-05-26 15:00:00
-img: /images/hackathon-drink.jpg
-coverImg: /images/hackathon-drink.jpg
+date: 2026-05-26T15:00:00+08:00
+cover:
+  image: /images/hackathon-drink.jpg
+  alt: 桌上放着三杯饮料
 categories:
   - life
 tags:
