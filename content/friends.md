@@ -9,7 +9,7 @@ date: 2026-05-11T15:00:00+08:00
 
 ### 我的友链信息
 
-- 名称：Koala Blog
+- 名称：Koala&#39;s Blog
 - 地址：<https://stkoala.github.io/>
 - 简介：深度学习与开发笔记
 

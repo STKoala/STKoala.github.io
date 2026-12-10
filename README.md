@@ -1,6 +1,6 @@
 # STKoala.github.io
 
-基于 **Hugo + PaperMod** 的个人博客，发布在 [Koala Blog](https://stkoala.github.io/)。
+基于 **Hugo + PaperMod** 的个人博客，发布在 [Koala's Blog](https://stkoala.github.io/)。
 
 ## 本地预览
 

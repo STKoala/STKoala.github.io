@@ -1,7 +1,7 @@
 {{- with site.Params.homeInfoParams }}
 <article class="first-entry home-info konata-home">
     <header class="entry-header">
-        <h1>{{ .Title | markdownify }}</h1>
+        <h1>{{ with .Title }}{{ . | markdownify }}{{ else }}{{ site.Title }}{{ end }}</h1>
     </header>
     <div class="entry-content md-content">
         {{ $opts := dict "display" "block" }}

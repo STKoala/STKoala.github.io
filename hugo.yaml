@@ -1,5 +1,5 @@
 baseURL: https://stkoala.github.io/
-title: Koala Blog
+title: "Koala's Blog"
 theme: PaperMod
 defaultContentLanguage: zh
 timeZone: Asia/Shanghai
@@ -44,7 +44,6 @@ languages:
     params:
       description: 深度学习与开发笔记
       homeInfoParams:
-        title: Koala Blog
         content: 深度学习与开发笔记
     menus:
       main:
@@ -73,7 +72,6 @@ languages:
     params:
       description: ディープラーニングと開発のノート
       homeInfoParams:
-        title: Koala Blog
         content: ディープラーニングと開発のノート
     menus:
       main:
@@ -102,7 +100,6 @@ languages:
     params:
       description: Deep learning and software development notes
       homeInfoParams:
-        title: Koala Blog
         content: Deep learning and software development notes
     menus:
       main:

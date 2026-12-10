@@ -133,6 +133,10 @@ body#top {
         max-width: 70%;
     }
 
+    .home-info .entry-header h1 {
+        font-size: clamp(1.75rem, 8.75vw, 2rem);
+    }
+
     .home-info ~ .post-entry .entry-cover img {
         aspect-ratio: 16 / 10;
     }
