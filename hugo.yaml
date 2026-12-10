@@ -30,8 +30,6 @@ params:
   showReadingTime: true
   showPostNavLinks: true
   showCodeCopyButtons: true
-  cover:
-    hiddenInList: true
   assets:
     favicon: favicon.png
   socialIcons:
