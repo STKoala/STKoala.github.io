@@ -31,14 +31,18 @@
         const width = 540;
         let height;
 
-        // These boundaries match the exposed hair on each side of the original sprite.
-        // Stretch only the outer strips, pinning their inner edges to the still image.
+        // The exposed hair starts beyond these edges of the face, sleeve, and skirt.
+        // Each strip is pinned on its inner edge so a gust bends only the loose ends.
+        const rightEdge = Math.round(width * .875);
         const edges = [
-            { start: .58, x: 0, width: Math.round(width * .38), direction: 1, phase: 0 },
-            { start: .36, x: Math.round(width * .88), width: width - Math.round(width * .88), direction: -1, phase: 1.4 },
+            { start: .54, x: 0, width: Math.round(width * .38), moveFromLeft: true, phase: 0, reach: 48 },
+            { start: .32, x: rightEdge, width: width - rightEdge, moveFromLeft: false, phase: 1.3, reach: 36 },
         ];
+        const tuftLeft = Math.round(width * .29);
+        const tuftWidth = Math.round(width * .55);
+        const tuftReach = 20;
         const band = 2;
-        const frameInterval = 1000 / 24;
+        const frameInterval = 1000 / 30;
         let ready = false;
         let visible = false;
         let frame = 0;
@@ -48,18 +52,32 @@
             const seconds = time / 1000;
             context.clearRect(0, 0, width, height);
             context.drawImage(sprite, 0, 0);
+
+            // The short curl has its own softer, faster movement above the hairline.
+            const tuftHeight = Math.round(height * .09);
+            for (let y = 0; y < tuftHeight; y += band) {
+                const falloff = (1 - y / tuftHeight) ** 2;
+                const shift = Math.round(Math.sin(seconds * 4 - y * .06) * falloff * tuftReach);
+                if (shift === 0) continue;
+
+                const rows = Math.min(band, tuftHeight - y);
+                context.clearRect(tuftLeft - tuftReach, y, tuftWidth + 2 * tuftReach, rows);
+                context.drawImage(sprite, tuftLeft, y, tuftWidth, rows, tuftLeft + shift, y, tuftWidth, rows);
+            }
+
             for (const edge of edges) {
                 const start = Math.round(height * edge.start);
                 for (let y = start; y < height; y += band) {
                     const progress = (y - start) / (height - start);
-                    const strength = Math.min(1, progress * 1.7);
-                    const phase = seconds * 2.4 - progress * 7 + edge.phase;
+                    const strength = Math.min(1, progress * 2.3);
+                    const phase = seconds * 3.1 - progress * 6 + edge.phase;
+                    const swell = .83 + .17 * Math.sin(seconds * 1.15 + edge.phase);
                     const sway = (1 + Math.sin(phase)) / 2;
-                    const shift = Math.round(sway * strength ** 1.3 * 21);
+                    const shift = Math.round(sway * swell * strength ** 1.3 * edge.reach);
                     if (shift === 0) continue;
 
                     const rows = Math.min(band, height - y);
-                    const x = edge.x + (edge.direction === 1 ? shift : 0);
+                    const x = edge.x + (edge.moveFromLeft ? shift : 0);
                     context.clearRect(edge.x, y, edge.width, rows);
                     context.drawImage(sprite, edge.x, y, edge.width, rows, x, y, edge.width - shift, rows);
                 }
