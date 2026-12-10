@@ -1,3 +1,6 @@
+{{- $pack := resources.Get "avatars/konata.json" | fingerprint }}
+{{- $avatar := slice (resources.Get "js/bot-avatar.js") (resources.Get "js/nav-avatar.js") | resources.Concat "js/nav-konata.js" | minify | fingerprint }}
+<script defer src="{{ $avatar.RelPermalink }}" integrity="{{ $avatar.Data.Integrity }}" data-pack="{{ $pack.RelPermalink }}"></script>
 {{- $isReading := and .IsPage (not (in (slice "archives" "search") .Layout)) }}
 {{- if .IsHome }}
 <div class="konata-gutter konata-gutter--smile" aria-hidden="true">

@@ -23,6 +23,9 @@ outputs:
 
 params:
   author: Koala
+  label:
+    icon: images/konata-avatar.png
+    iconHeight: 42
   mainSections:
     - posts
   defaultTheme: auto

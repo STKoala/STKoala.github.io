@@ -1,3 +1,55 @@
+.header-nav .logo > a > img,
+.header-nav .logo > a > bot-avatar {
+    width: var(--avatar-size, 42px);
+    height: var(--avatar-size, 42px);
+    flex: none;
+    pointer-events: none;
+}
+
+.header-nav bot-avatar:not(.ready) {
+    position: absolute;
+    visibility: hidden;
+}
+
+.header-nav bot-avatar.ready + img {
+    display: none;
+}
+
+@media (max-width: 430px) {
+    .header-nav .logo {
+        --avatar-size: 35px;
+    }
+
+    .header-nav .logo,
+    .header-nav .logo > a,
+    .header-nav .logo-switches {
+        column-gap: 5px;
+    }
+
+    .header-nav .logo > a {
+        font-size: clamp(17px, 5.5vw, 22px);
+    }
+
+    .header-nav .lang-menu a {
+        padding-inline: 4px;
+        font-size: clamp(13px, 4vw, 16px);
+    }
+}
+
+@media (max-width: 350px) {
+    .header-nav .nav-sep {
+        display: none;
+    }
+
+    .header-nav .menu {
+        column-gap: 10px;
+    }
+
+    .header-nav .menu a {
+        font-size: 14px;
+    }
+}
+
 .konata-home .entry-header,
 .konata-home .entry-content,
 .konata-home .entry-footer {
