@@ -24,6 +24,17 @@ hugo server
 - `static/images/` 存放图片，文章中可通过 `/images/文件名` 引用。
 - `hugo.yaml` 配置站点、语言、导航和永久链接。
 
+## 泉此方装饰
+
+角色来自《幸运☆星》。透明立绘与表情的参考来源如下。
+
+- [25 红校服](https://www.deviantart.com/katkoyox/art/Konata-Izumi-Render-291399741)由 KatKoyoX 整理。
+- [01 猫嘴笑](https://x.com/BlueCharas/status/1318906706492035072)和 [02 眨眼点赞](https://theanimeman.wordpress.com/2012/12/09/lucky-star-review/)取自转载的动画画面。
+- [22 面包装](https://tenor.com/view/konata-izumi-lucky-star-chocolate-cornett-anime-cute-gif-16322942632961877200)来自 Tenor 转载。
+- [27 读书](https://www.pngfind.com/mpng/iwimoxx_konata-izumi-cartoon-hd-png-download/)来自转载的透明素材。
+
+01、02 和 22 使用 ImageGen 去背，网页动效通过 CSS 实现。
+
 ## 新建文章
 
 ```bash

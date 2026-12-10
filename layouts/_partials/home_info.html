@@ -1,0 +1,17 @@
+{{- with site.Params.homeInfoParams }}
+<article class="first-entry home-info konata-home">
+    <header class="entry-header">
+        <h1>{{ .Title | markdownify }}</h1>
+    </header>
+    <div class="entry-content md-content">
+        {{ $opts := dict "display" "block" }}
+        {{ .Content | $.Page.RenderString $opts }}
+    </div>
+    <footer class="entry-footer konata-home-actions">
+        {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
+        {{ partial "konata-motion-toggle.html" }}
+    </footer>
+    <img class="konata-hero konata-float" src="{{ "images/konata-point.webp" | relURL }}"
+         width="900" height="852" alt="" decoding="async">
+</article>
+{{- end -}}

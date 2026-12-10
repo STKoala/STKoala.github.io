@@ -1,0 +1,171 @@
+.konata-home .entry-header,
+.konata-home .entry-content,
+.konata-home .entry-footer {
+    position: relative;
+    z-index: 1;
+}
+
+.konata-home-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.konata-motion-toggle {
+    padding: 2px 9px;
+    border: 1px solid var(--paper-stroke);
+    border-radius: 999px;
+    color: var(--paper-ink);
+    background: var(--paper-panel);
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.konata-motion-toggle[aria-pressed="true"] {
+    background: var(--paper-wash);
+}
+
+.konata-motion-toggle:focus-visible {
+    outline: 2px solid var(--paper-orbit);
+    outline-offset: 2px;
+}
+
+.konata-hero {
+    position: absolute;
+    inset-block-start: 8px;
+    inset-inline-end: clamp(7px, 3.6vw, 28px);
+    width: min(40%, 223px);
+    height: calc(100% - 16px);
+    max-width: none;
+    object-fit: contain;
+    object-position: center;
+    filter: drop-shadow(0 3px 5px #17352928);
+    pointer-events: none;
+}
+
+.konata-gutter {
+    display: none;
+}
+
+.konata-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-inline: auto;
+    padding: 0 12px 14px;
+}
+
+.konata-footer img {
+    width: 74px;
+    height: 65px;
+    object-fit: contain;
+    --konata-animation: konata-breathe;
+    --konata-duration: 5.8s;
+}
+
+@media (min-width: 1180px) {
+    .konata-gutter {
+        position: fixed;
+        z-index: 1;
+        display: block;
+        width: min(10vw, 140px);
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .konata-gutter img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        filter: drop-shadow(0 4px 7px #17352920);
+    }
+
+    .konata-gutter--smile {
+        inset-block-start: 38vh;
+        inset-inline-start: max(16px, calc((100% - var(--main-width)) / 4 - 76px));
+        --konata-animation: konata-peek;
+        --konata-duration: 7.2s;
+    }
+
+    .konata-gutter--thumbs-up,
+    .konata-gutter--reading {
+        inset-inline-end: max(16px, calc((100% - var(--main-width)) / 4 - 76px));
+    }
+
+    .konata-gutter--thumbs-up {
+        inset-block-start: 53vh;
+        --konata-animation: konata-bob;
+        --konata-duration: 5.6s;
+    }
+
+    .konata-gutter--reading {
+        inset-block-start: 40vh;
+        --konata-duration: 8.4s;
+        --konata-distance: -4px;
+    }
+
+    :root[data-konata-scrolled="true"] .konata-gutter,
+    .konata-gutter--reading {
+        visibility: visible;
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :root[data-konata-motion="on"] .konata-float {
+        animation: var(--konata-animation, konata-float) var(--konata-duration, 6.4s) ease-in-out infinite;
+    }
+
+    :root[data-konata-motion="on"] .konata-hero {
+        translate: var(--konata-x, 0px) var(--konata-y, 0px);
+        transition: translate .28s ease-out;
+    }
+
+    :root[data-konata-motion="on"] .konata-gutter {
+        transition: opacity .35s ease, visibility .35s;
+    }
+}
+
+@keyframes konata-float {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(var(--konata-distance, -7px)) rotate(1deg); }
+}
+
+@keyframes konata-peek {
+    0%, 100% { transform: translateX(-3px) rotate(-2deg); }
+    50% { transform: translateX(5px) rotate(1deg); }
+}
+
+@keyframes konata-bob {
+    0%, 70%, 100% { transform: translateY(0); }
+    84% { transform: translateY(-6px) rotate(-3deg); }
+}
+
+@keyframes konata-breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03, .97); }
+}
+
+@media (max-width: 560px) {
+    .konata-home > :is(.entry-header, .entry-content, .entry-footer) {
+        max-width: 70%;
+    }
+
+    .konata-home .konata-hero {
+        inset-block-start: 17px;
+        inset-inline-end: 1px;
+        width: 34%;
+        height: calc(100% - 34px);
+    }
+
+    .konata-footer img {
+        width: 63px;
+        height: 55px;
+    }
+}
