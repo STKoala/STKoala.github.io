@@ -15,7 +15,6 @@
 {{- if or .IsHome $isReading (eq .Layout "archives") }}
 <div class="konata-footer">
     <img class="konata-float" src="{{ "images/konata-bread.webp" | relURL }}" alt="" loading="lazy" decoding="async">
-    {{ partial "konata-motion-toggle.html" }}
 </div>
 {{- $motion := resources.Get "js/konata-motion.js" | minify | fingerprint }}
 <script defer src="{{ $motion.RelPermalink }}" integrity="{{ $motion.Data.Integrity }}"></script>

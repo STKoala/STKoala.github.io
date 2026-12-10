@@ -1,34 +1,56 @@
+/* Konata's blue hair and red sailor collar set the site accent colors. */
 :root {
-    --paper-canvas: #f2eee5;
-    --paper-wash: #e1e9da;
-    --paper-panel: #fbf7ec;
-    --paper-card: #fcfaf5;
-    --paper-stroke: #d8d2c2;
-    --paper-ink: #23392f;
-    --paper-muted: #4d6156;
-    --paper-green: #41685b;
-    --paper-gold: #cda051;
-    --paper-orbit: #739082;
-    --paper-grid: #728a7859;
+    --paper-canvas: #edf2fb;
+    --paper-wash: #dfe8fc;
+    --paper-panel: #f8faff;
+    --paper-card: #fcfdff;
+    --paper-stroke: #d1ddef;
+    --paper-ink: #223452;
+    --paper-muted: #4c617e;
+    --paper-blue: #5d7fc0;
+    --paper-coral: #d96076;
+    --paper-orbit: #7895c7;
+    --paper-grid: #718ec45c;
+    --paper-soft: #cddaf1;
 }
 
 :root[data-theme="dark"] {
-    --paper-canvas: #191f1d;
-    --paper-wash: #293a32;
-    --paper-panel: #242f29;
-    --paper-card: #252c28;
-    --paper-stroke: #435349;
-    --paper-ink: #f4efdf;
-    --paper-muted: #c1cdbf;
-    --paper-green: #547868;
-    --paper-gold: #dcad65;
-    --paper-orbit: #84a192;
-    --paper-grid: #a8c2ae52;
+    --paper-canvas: #151d30;
+    --paper-wash: #223252;
+    --paper-panel: #212d45;
+    --paper-card: #1c263b;
+    --paper-stroke: #394a68;
+    --paper-ink: #e7efff;
+    --paper-muted: #b2c0d7;
+    --paper-blue: #4e6ea7;
+    --paper-coral: #eb8295;
+    --paper-orbit: #7895c7;
+    --paper-grid: #a5bfff53;
+    --paper-soft: #3c5379;
 }
 
-:root body.list {
-    background: radial-gradient(ellipse 58rem 20rem at center top, var(--paper-wash), transparent),
+:root,
+:root[data-theme="dark"] {
+    --entry: var(--paper-card);
+    --primary: var(--paper-ink);
+    --secondary: var(--paper-muted);
+    --tertiary: var(--paper-soft);
+    --content: var(--paper-ink);
+    --border: var(--paper-stroke);
+}
+
+body#top {
+    background:
+        radial-gradient(ellipse 28rem 16rem at 100% 6rem, color-mix(in srgb, var(--paper-coral) 9%, transparent), transparent),
+        radial-gradient(ellipse 58rem 26rem at center top, var(--paper-wash), transparent),
         var(--paper-canvas);
+}
+
+.post-single {
+    padding: clamp(16px, 3.5vw, 32px);
+    border: 1px solid var(--paper-stroke);
+    border-radius: var(--radius);
+    background: var(--paper-card);
 }
 
 .home-info {
@@ -60,9 +82,9 @@
 
 .home-info::after {
     background:
-        radial-gradient(circle at 45% 32%, var(--paper-gold) 0 17px, transparent 18px),
+        radial-gradient(circle at 45% 32%, var(--paper-coral) 0 17px, transparent 18px),
         radial-gradient(circle at 72% 58%, transparent 0 49px, var(--paper-orbit) 50px 51px, transparent 52px),
-        radial-gradient(circle at right bottom, var(--paper-green) 0 106px, transparent 107px),
+        radial-gradient(circle at right bottom, var(--paper-blue) 0 106px, transparent 107px),
         radial-gradient(circle at right bottom, transparent 0 125px, var(--paper-orbit) 126px 127px, transparent 128px);
 }
 
@@ -96,11 +118,6 @@
     height: 22px;
 }
 
-.home-info ~ .post-entry {
-    --entry: var(--paper-card);
-    --border: var(--paper-stroke);
-}
-
 .home-info ~ .post-entry .entry-cover img {
     aspect-ratio: 2 / 1;
     object-fit: cover;
@@ -127,9 +144,9 @@
 
     .home-info::after {
         background:
-            radial-gradient(circle at 36% 31%, var(--paper-gold) 0 10px, transparent 11px),
+            radial-gradient(circle at 36% 31%, var(--paper-coral) 0 10px, transparent 11px),
             radial-gradient(circle at 80% 57%, transparent 0 27px, var(--paper-orbit) 28px 29px, transparent 30px),
-            radial-gradient(circle at right bottom, var(--paper-green) 0 62px, transparent 63px),
+            radial-gradient(circle at right bottom, var(--paper-blue) 0 62px, transparent 63px),
             radial-gradient(circle at right bottom, transparent 0 75px, var(--paper-orbit) 76px 77px, transparent 78px);
     }
 }

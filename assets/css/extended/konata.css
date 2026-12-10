@@ -35,15 +35,23 @@
 
 .konata-hero {
     position: absolute;
-    inset-block-start: 8px;
+    /* The card masks the lower edge of the cutout. */
+    inset-block-end: -17px;
     inset-inline-end: clamp(7px, 3.6vw, 28px);
-    width: min(40%, 223px);
-    height: calc(100% - 16px);
+    width: min(44%, 244px);
+    height: calc(100% + 6px);
     max-width: none;
-    object-fit: contain;
-    object-position: center;
     filter: drop-shadow(0 3px 5px #17352928);
     pointer-events: none;
+}
+
+.konata-hero img,
+.konata-hero canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    vertical-align: top;
 }
 
 .konata-gutter {
@@ -54,7 +62,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
     margin-inline: auto;
     padding: 0 12px 14px;
 }
@@ -122,11 +129,6 @@
         animation: var(--konata-animation, konata-float) var(--konata-duration, 6.4s) ease-in-out infinite;
     }
 
-    :root[data-konata-motion="on"] .konata-hero {
-        translate: var(--konata-x, 0px) var(--konata-y, 0px);
-        transition: translate .28s ease-out;
-    }
-
     :root[data-konata-motion="on"] .konata-gutter {
         transition: opacity .35s ease, visibility .35s;
     }
@@ -158,10 +160,10 @@
     }
 
     .konata-home .konata-hero {
-        inset-block-start: 17px;
+        inset-block-end: -15px;
         inset-inline-end: 1px;
-        width: 34%;
-        height: calc(100% - 34px);
+        width: 40%;
+        height: calc(100% - 8px);
     }
 
     .konata-footer img {
